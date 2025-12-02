@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Okul Bilgileri | Deniz Kocakaya (Vaporwave)</title>
+    <style>
+        /* ======================================================= */
+        /* TEMEL STİLLER (VAPORWAVE/RETRO) */
+        /* ======================================================= */
+        body {
+            font-family: 'Arial Black', Gadget, sans-serif;
+            background-color: #1a0033; /* Koyu Mor Arka Plan */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            min-height: 100vh;
+            margin: 0;
+            color: #E0E0E0;
+        }
+
+        .info-container {
+            width: 80%;
+            max-width: 600px;
+            background-color: #2a0050; /* Koyu mor kart arka planı */
+            padding: 30px;
+            border-radius: 8px;
+            border: 2px solid #FF00FF; /* Neon Pembe Çerçeve */
+            box-shadow: 
+                0 0 10px #00FFFF, /* Neon Mavi Parlaklık */
+                0 0 20px #FF00FF; /* Neon Pembe Parlaklık */
+            text-align: left;
+            transition: all 0.3s ease-in-out;
+        }
+
+        /* Kart üzerine gelince hafifçe parlasın */
+        .info-container:hover {
+            box-shadow: 
+                0 0 20px #00FFFF, 
+                0 0 30px #FF00FF;
+        }
+
+        h1 {
+            color: #00FFFF; /* Neon Mavi Başlık */
+            border-bottom: 3px solid #FF00FF; /* Neon Pembe Çizgi */
+            padding-bottom: 10px;
+            margin-bottom: 25px;
+            text-align: center;
+            font-size: 1.8em;
+            text-shadow: 0 0 5px #FF00FF; /* Başlıkta hafif parlaklık */
+        }
+
+        .detail-item {
+            padding: 12px 0;
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.2); /* Yarı saydam beyaz çizgi */
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.1em;
+            color: #E0E0E0;
+        }
+
+        .detail-item strong {
+            color: #FF00FF; /* Pembe Vurgu */
+            text-shadow: 0 0 2px #FF00FF;
+        }
+        
+        .detail-item span:last-child {
+            /* Değerlerin rengini ayarlar */
+            color: #00FFFF; /* Turkuaz Vurgu */
+            font-weight: bold;
+        }
+        
+        /* Son çizginin kaldırılması */
+        .detail-item:last-child {
+            border-bottom: none;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 40px;
+            padding: 10px 30px;
+            background-color: #FF00FF; /* Pembe Buton */
+            color: #1a0033; /* Koyu Mor Yazı */
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: all 0.3s;
+            box-shadow: 0 0 10px #FF00FF;
+        }
+
+        .back-link:hover {
+            background-color: #00FFFF; /* Turkuaz Hover */
+            color: #1a0033;
+            box-shadow: 0 0 15px #00FFFF;
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="info-container">
+        <h1>🎓 Deniz Kocakaya - SİSTEM GİRİŞİ</h1>
+        
+        <div class="detail-item">
+            <span><strong>OKUL ADI:</strong></span>
+            <span>ATATÜRK MESLEK</span>
+        </div>
+        
+        <div class="detail-item">
+            <span><strong>SINIF:</strong></span>
+            <span>11-G</span>
+        </div>
+        
+        <div class="detail-item">
+            <span><strong>NUMARA:</strong></span>
+            <span>1967</span>
+        </div>
+        
+        <div class="detail-item">
+            <span><strong>ALAN/BÖLÜM:</strong></span>
+            <span>BİLİŞİM TEKNOLOJİLERİ</span>
+        </div>
+        
+        <div class="detail-item">
+            <span><strong>KAYIT YILI:</strong></span>
+            <span>2023</span>
+        </div>
+    </div>
+    
+    <a href="index.html" class="back-link">⬅️ ANA KARTA DÖN</a>
+
+</body>
+</html>

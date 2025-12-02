@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vaporwave Kart (Müzikli & Modlu)</title>
+    <style>
+        /* ======================================================= */
+        /* 1. NORMAL (AYDINLIK) MOD STİLLERİ */
+        /* ======================================================= */
+        
+        body {
+            font-family: 'Arial Black', Gadget, sans-serif; /* Daha keskin font */
+            background-color: #f7f9fc;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            position: relative;
+            color: #333;
+        }
+
+        .modern-card {
+            width: 320px;
+            background: #ffffff; /* Düz beyaz */
+            border-radius: 4px; /* Keskin köşeler */
+            border: 2px solid #555;
+            box-shadow: 8px 8px 0px #00FFFF, 16px 16px 0px #FF00FF; /* Retro çift gölge */
+            overflow: hidden;
+            text-align: center;
+            padding: 25px 20px;
+            transition: all 0.5s ease-in-out;
+            position: relative;
+        }
+
+        .modern-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 8px 8px 0px #00FFFF, 16px 16px 0px #FF00FF;
+        }
+
+        .card-name {
+            color: #008888;
+            font-size: 2em; /* Daha büyük isim */
+            font-weight: 900;
+            letter-spacing: 2px;
+            text-shadow: 1px 1px #FF00FF;
+            margin-top: 5px;
+            margin-bottom: 5px;
+        }
+        
+        .card-description {
+            color: #333;
+            font-size: 1em;
+            font-style: normal;
+        }
+        
+        .card-photo {
+            width: 110px; height: 110px; border-radius: 50%; object-fit: cover;
+            border: 5px solid #00FFFF; /* Turkuaz çerçeve */
+            box-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+            margin-bottom: 20px;
+        }
+
+        .card-link {
+            background-color: #FF00FF; /* Pembe buton */
+            box-shadow: 3px 3px 0 #00FFFF; /* Butonda da retro gölge */
+        }
+
+        .card-link:hover {
+            background-color: #E600E6;
+            box-shadow: 3px 3px 0 #00FFFF;
+        }
+
+        /* ======================================================= */
+        /* 2. KARANLIK MOD STİLLERİ (NEON VURGULU) */
+        /* ======================================================= */
+
+        body.dark-mode {
+            background-color: #1a0033; /* Koyu Mor Arka Plan */
+            color: #E0E0E0;
+        }
+
+        body.dark-mode .modern-card {
+            background: #2a0050; /* Koyu mor kart */
+            border: 2px solid #FF00FF;
+            box-shadow: 
+                0 0 15px #00FFFF, /* Neon mavi parlaklık */
+                0 0 25px #FF00FF; /* Neon pembe parlaklık */
+        }
+
+        body.dark-mode .modern-card:hover {
+            transform: scale(1.05); /* Sadece büyüme */
+            box-shadow: 
+                0 0 30px #00FFFF, 
+                0 0 50px #FF00FF;
+        }
+
+        body.dark-mode .card-name {
+            color: #00FFFF; /* Neon Turkuaz İsim */
+            text-shadow: 
+                0 0 5px #FF00FF,
+                0 0 10px #00FFFF; /* İsimde neon efekti */
+        }
+        
+        body.dark-mode .card-description {
+            color: #FF00FF; /* Neon pembe metin */
+        }
+        
+        body.dark-mode .card-photo {
+            border: 5px solid #FF00FF;
+            box-shadow: 0 0 15px #FF00FF;
+        }
+
+        body.dark-mode .card-link {
+            background-color: #00FFFF; /* Buton Turkuaz olsun */
+            color: black; /* Siyah yazı */
+            box-shadow: 0 0 10px #FF00FF;
+        }
+
+        body.dark-mode .card-link:hover {
+            background-color: #00DDDD;
+        }
+
+        /* ======================================================= */
+        /* 3. ORTAK VE KONTROL STİLLERİ (Değişmedi) */
+        /* ======================================================= */
+        
+        .card-name::after { content: " ⚡"; font-size: 0.8em; vertical-align: top; } /* Yıldız yerine şimşek */
+        .card-link {
+            display: inline-block; margin-top: 15px; padding: 10px 25px;
+            color: white; text-decoration: none; border-radius: 30px;
+            font-size: 1em; font-weight: bold; transition: all 0.2s ease;
+            position: relative;
+        }
+        .card-link:active { transform: translateY(2px); }
+
+        #music-control, #mode-toggle { /* Kontrol butonlarının yerleşimi */
+            position: absolute; top: 20px; z-index: 10;
+            background-color: rgba(74, 144, 226, 0.8); color: white; border: none;
+            border-radius: 50%; width: 40px; height: 40px; cursor: pointer;
+            font-size: 1.2em; box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+            transition: background-color 0.3s; outline: none;
+        }
+        #music-control { right: 20px; }
+        #mode-toggle { left: 20px; }
+        #music-control:hover, #mode-toggle:hover { background-color: #357ABD; }
+    </style>
+</head>
+<body>
+
+    <button id="music-control" onclick="toggleMusic()">🔇</button>
+    <button id="mode-toggle" onclick="toggleTheme()">🌓</button>
+
+    <audio id="background-music" loop autoplay>
+        <source src="ssstik.io_1760618416011.mp3" type="audio/mpeg">
+        Tarayıcınız audio etiketini desteklemiyor.
+    </audio>
+
+    <div class="modern-card">
+        <img src="images.jpg" alt="Kullanıcı Fotoğrafı" class="card-photo">
+        <h3 class="card-name">Deniz Kocakaya</h3>
+        <p class="card-description">Sınıf: 1967 11-G</p>
+        <a href="okul_bilgileri.html" class="card-link">PROFİL DETAYLARI</a>
+    </div>
+
+    <script>
+        // Müzik Kontrol Kodunuz
+        const music = document.getElementById('background-music');
+        const musicControlButton = document.getElementById('music-control');
+        let isPlaying = false; 
+        music.addEventListener('play', () => { isPlaying = true; musicControlButton.textContent = '🔊'; });
+        music.addEventListener('pause', () => { isPlaying = false; musicControlButton.textContent = '🔇'; });
+        function toggleMusic() { if (isPlaying) { music.pause(); } else { music.play(); } }
+
+        // Tema Kontrol Kodunuz (Değişmedi)
+        const body = document.body;
+        const modeToggleButton = document.getElementById('mode-toggle');
+
+        function toggleTheme() {
+            body.classList.toggle('dark-mode'); 
+            const isDarkMode = body.classList.contains('dark-mode');
+            if (isDarkMode) {
+                modeToggleButton.textContent = '☀️';
+                localStorage.setItem('theme', 'dark');
+            } else {
+                modeToggleButton.textContent = '🌓';
+                localStorage.setItem('theme', 'light');
+            }
+        }
+        
+        function loadTheme() {
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'dark') {
+                body.classList.add('dark-mode');
+                modeToggleButton.textContent = '☀️';
+            } else {
+                body.classList.remove('dark-mode');
+                modeToggleButton.textContent = '🌓';
+            }
+        }
+
+        window.onload = function() {
+            // Tarayıcı otomatik oynatmayı deneyecek
+            const playPromise = music.play();
+            if (playPromise !== undefined) {
+                playPromise.then(_ => {}).catch(error => {});
+            }
+            // Tema yüklemesi
+            loadTheme();
+        }
+    </script>
+</body>
+</html>
